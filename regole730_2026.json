@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "annoImposta": 2026,
+  "stato": "provvisorie",
+  "aggiornato": "2026-10-10",
+  "fonti": [
+    "Agenzia delle Entrate, istruzioni per la compilazione del modello 730/2026 (redditi 2025)",
+    "Agenzia delle Entrate, guida \"Tutte le agevolazioni della dichiarazione 2026\"",
+    "Agenzia delle Entrate, circolare 6/E del 29 maggio 2025 (riordino delle detrazioni)"
+  ],
+  "avvisi": [
+    "Importi e tetti sono quelli del 730/2026 (redditi 2025). Le istruzioni del 730/2027 (redditi 2026) escono all'inizio del 2027: appena ci sono, importa il file aggiornato."
+  ],
+
+  "sogliaRiordino16ter": 75000,
+  "massimali16ter": [
+    { "fino": 100000, "base": 14000 },
+    { "base": 8000 }
+  ],
+  "coefficienti16ter": { "0": 50, "1": 70, "2": 85, "3": 100 },
+  "riduzione3bis": { "da": 120000, "a": 240000 },
+  "soglieCarico": { "familiare": 2840.51, "figlioFinoA24anni": 4000 },
+  "categorieMaiProposte": ["Mensa lavoro", "Contanti", "Mutuo", "Finanziamenti", "Stipendio", "Risparmio e investimenti", "Escluso dal bilancio"],
+
+  "voci": [
+    {
+      "id": "spese_sanitarie",
+      "nome": "Spese sanitarie",
+      "descrizione": "Farmaci, visite, analisi, dispositivi medici, ticket. Si detrae la parte oltre la franchigia.",
+      "aliquota": 19,
+      "franchigia": 129.11,
+      "rigo": "E1 - E3",
+      "documentazione": "Scontrino parlante o fattura con codice fiscale. Pagamento tracciabile, tranne farmaci, dispositivi medici e prestazioni del servizio sanitario pubblico o di strutture convenzionate. Le spese rimborsate (cassa sanitaria, assicurazione) non si detraggono.",
+      "categorieApp": ["Salute"],
+      "parole": [
+        "farmac*", "parafarmac*", "ottic*", "ticket sanitari*", "asl", "ospedal*", "clinica", "cliniche", "poliambulator*",
+        "odontoiatr*", "dentist*", "fisioterap*", "centro medic*", "studio medic*", "laboratorio analisi",
+        "analisi cliniche", "visita medica", "visite mediche", "radiolog*", "ecograf*", "oculist*",
+        "ginecolog*", "pediatr*", "dermatolog*", "ortoped*", "psicolog*"
+      ]
+    },
+    {
+      "id": "mutuo_abitazione_principale",
+      "nome": "Interessi del mutuo prima casa",
+      "descrizione": "Interessi e oneri accessori del mutuo per l'acquisto dell'abitazione principale, fino a 4.000 euro l'anno.",
+      "meccanismo": "mutuo",
+      "aliquota": 19,
+      "tetto": 4000,
+      "riordino16ter": true,
+      "esclusaDal16terSeContrattoPrima": "2025-01-01",
+      "rigo": "E7",
+      "codiciPerContratto": [
+        { "fino": "2021-12-31", "codice": "7" },
+        { "fino": "2024-12-31", "codice": "48" },
+        { "codice": "57" }
+      ],
+      "documentazione": "Contratto di mutuo, rogito, certificazione degli interessi della banca. L'immobile deve diventare abitazione principale entro un anno dall'acquisto."
+    },
+    {
+      "id": "assicurazioni_vita_infortuni",
+      "nome": "Assicurazioni vita e infortuni",
+      "descrizione": "Premi per rischio di morte, invalidita' permanente e infortuni, fino a 530 euro l'anno in tutto.",
+      "aliquota": 19,
+      "tetto": 530,
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "esclusaDal16terSeContrattoPrima": "2025-01-01",
+      "rigo": "E8 - E10",
+      "codiciPerContratto": [
+        { "fino": "2024-12-31", "codice": "36" },
+        { "codice": "51" }
+      ],
+      "documentazione": "Quietanza del premio e contratto: devono risultare il rischio coperto e che l'impresa non puo' recedere.",
+      "parole": ["polizza vita", "assicurazione vita", "assicurazione sulla vita", "infortun"]
+    },
+    {
+      "id": "assicurazioni_non_autosufficienza",
+      "nome": "Assicurazioni non autosufficienza",
+      "descrizione": "Premi per il rischio di non autosufficienza nel compimento degli atti della vita quotidiana, fino a 1.291,14 euro.",
+      "aliquota": 19,
+      "tetto": 1291.14,
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "esclusaDal16terSeContrattoPrima": "2025-01-01",
+      "rigo": "E8 - E10",
+      "codiciPerContratto": [
+        { "fino": "2024-12-31", "codice": "39" },
+        { "codice": "53" }
+      ],
+      "documentazione": "Quietanza del premio e contratto.",
+      "parole": ["non autosufficienza"]
+    },
+    {
+      "id": "istruzione_non_universitaria",
+      "nome": "Istruzione: scuola e mensa",
+      "descrizione": "Scuola dell'infanzia, primo e secondo ciclo: tasse, contributi, mensa, gite, trasporto scolastico. Fino a 1.000 euro per alunno.",
+      "aliquota": 19,
+      "tetto": 1000,
+      "tettoPer": "persona",
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 12",
+      "documentazione": "Per la mensa: ricevuta o attestazione del comune o della scuola, con servizio, scuola e alunno. Pagamento tracciabile. Non valgono cancelleria e libri di testo.",
+      "categorieApp": ["Istruzione"],
+      "parole": ["mensa scolastic*", "refezione", "scuolabus", "trasporto scolastic", "retta scolastic", "scuola dell infanzia", "tasse scolastiche"]
+    },
+    {
+      "id": "asili_nido",
+      "nome": "Asilo nido",
+      "descrizione": "Rette dell'asilo nido, fino a 632 euro per figlio; in alternativa al bonus INPS.",
+      "aliquota": 19,
+      "tetto": 632,
+      "tettoPer": "persona",
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 33",
+      "documentazione": "Ricevute della retta con pagamento tracciabile. Non cumulabile con il bonus asilo nido INPS per lo stesso periodo.",
+      "parole": ["asilo nido", "asili nido", "sezione primavera"]
+    },
+    {
+      "id": "intermediazione_immobiliare",
+      "nome": "Intermediazione immobiliare",
+      "descrizione": "Compenso all'agenzia per l'acquisto dell'abitazione principale, fino a 1.000 euro, una volta sola.",
+      "aliquota": 19,
+      "tetto": 1000,
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 17",
+      "documentazione": "Fattura dell'agenzia e rogito; la detrazione si usa tutta in un solo anno."
+    },
+    {
+      "id": "spese_funebri",
+      "nome": "Spese funebri",
+      "descrizione": "Funerali, fino a 1.550 euro per ogni decesso, anche di una persona non a carico.",
+      "aliquota": 19,
+      "tetto": 1550,
+      "tettoPer": "persona",
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 14",
+      "documentazione": "Fattura dell'impresa funebre con i dati del defunto."
+    },
+    {
+      "id": "attivita_sportive_ragazzi",
+      "nome": "Sport dei ragazzi",
+      "descrizione": "Palestre, piscine, associazioni sportive per ragazzi da 5 a 18 anni, fino a 210 euro per ragazzo.",
+      "aliquota": 19,
+      "tetto": 210,
+      "tettoPer": "persona",
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 16",
+      "documentazione": "Ricevuta con la ragione sociale della struttura, i dati del ragazzo e l'attivita'. Pagamento tracciabile."
+    },
+    {
+      "id": "spese_veterinarie",
+      "nome": "Spese veterinarie",
+      "descrizione": "Cure e farmaci per animali domestici, fino a 550 euro oltre la franchigia di 129,11 euro.",
+      "aliquota": 19,
+      "franchigia": 129.11,
+      "tetto": 550,
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 29",
+      "documentazione": "Fattura o scontrino parlante; pagamento tracciabile.",
+      "parole": ["veterinar"]
+    },
+    {
+      "id": "abbonamenti_trasporto_pubblico",
+      "nome": "Abbonamenti al trasporto pubblico",
+      "descrizione": "Abbonamenti ai mezzi pubblici locali, regionali e interregionali, fino a 250 euro.",
+      "aliquota": 19,
+      "tetto": 250,
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 40",
+      "documentazione": "Titolo di viaggio o ricevuta con pagamento tracciabile."
+    },
+    {
+      "id": "canoni_studenti_fuori_sede",
+      "nome": "Affitto studenti fuori sede",
+      "descrizione": "Canoni di locazione di studenti universitari fuori sede, fino a 2.633 euro.",
+      "aliquota": 19,
+      "tetto": 2633,
+      "riduzioneReddito": true,
+      "riordino16ter": true,
+      "rigo": "E8 - E10, codice 18",
+      "documentazione": "Contratto di locazione registrato e ricevute del canone."
+    },
+    {
+      "id": "conservatori_musica_ragazzi",
+      "nome": "Musica per ragazzi",
+      "descrizione": "Iscrizione a conservatori, AFAM e scuole di musica per ragazzi da 5 a 18 anni, fino a 1.000 euro; solo con reddito fino a 36.000 euro.",
+      "aliquota": 19,
+      "tetto": 1000,
+      "tettoPer": "persona",
+      "redditoMassimo": 36000,
+      "rigo": "E8 - E10, codice 45",
+      "documentazione": "Ricevuta con i dati dell'istituto e del ragazzo."
+    },
+    {
+      "id": "assistenza_personale",
+      "nome": "Assistenza personale",
+      "descrizione": "Addetti all'assistenza personale nei casi di non autosufficienza, fino a 2.100 euro; solo con reddito fino a 40.000 euro.",
+      "aliquota": 19,
+      "tetto": 2100,
+      "redditoMassimo": 40000,
+      "rigo": "E8 - E10, codice 15",
+      "documentazione": "Ricevuta firmata con i dati di chi presta il servizio e di chi paga."
+    }
+  ],
+
+  "cu": {
+    "modello": "CU 2027 (stessa numerazione della CU 2026: da verificare quando esce)",
+    "punti": {
+      "redditoLavoro": [1, 2, 3],
+      "ritenuteIrpef": [21],
+      "impostaLorda": [361],
+      "detrazioniFamiliari": [362],
+      "detrazioniLavoro": [367, 368],
+      "impostaNetta": [375],
+      "previdenzaComplementare": [412],
+      "contributiCassaSanitaria": [441]
+    }
+  }
+}
